@@ -7,8 +7,9 @@
 *.dll
 *.so
 *.dylib
-
 *.ogg
+
+build/
 
 s1-bot
 

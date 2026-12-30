@@ -1,0 +1,17 @@
+#archivo modelo para la generación del servicio en linux.
+#ubicación recomendada: /etc/systemd/system/volumen.service
+#este servicio mantendra el volumen al 90% cada 150 segundos.
+
+[Unit]
+Description=Configurar volumen ALSA al 90%
+After=sound.target
+
+[Service]
+Type=simple
+#ExecStart=/usr/bin/amixer -c Device sset Speaker 90%
+ExecStart=/bin/sh -c 'while true; do /usr/bin/amixer -c Device sset Speaker 90% >/dev/null 2>&1; sleep 150; done'
+Restart=always
+RestartSec=1
+
+[Install]
+WantedBy=multi-user.target

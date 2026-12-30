@@ -1,0 +1,18 @@
+#archivo modelo para la generación del servicio en linux.
+#ubicación recomendada: /etc/systemd/system/serverbot.service
+
+[Unit]
+Description=Ejecución del bot s1-bot al inicio.
+After=multi-user.target
+
+[Service]
+ExecStart=/opt/serverbot/serverbot-telegram-go
+WorkingDirectory=/opt/serverbot/
+Restart=on-failure
+RestartSec=30
+User=root
+StandardOutput=file:/opt/serverbot/salida.log
+StandardError=file:/opt/serverbot/error.log
+
+[Install]
+WantedBy=multi-user.target
